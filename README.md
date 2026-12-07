@@ -38,10 +38,10 @@ The result is a working application, not a mockup. Anyone can open the live demo
 **On a phone:** welcome, an associate's updates, confirming a critical update, and the manager's home.
 
 <p align="center">
-  <img src="docs/04-phone-welcome.png" alt="Phone welcome screen with role choice" width="200">
-  <img src="docs/06-phone-associate-updates.png" alt="Associate's updates on a phone with bottom navigation" width="200">
-  <img src="docs/07-phone-confirm-update.png" alt="Critical update open on a phone with the confirm button" width="200">
-  <img src="docs/08-phone-manager-home.png" alt="Manager home on a phone" width="200">
+  <img src="docs/04-phone-welcome.png" alt="Phone welcome screen with role choice" width="185">
+  <img src="docs/06-phone-associate-updates.png" alt="Associate's updates on a phone with bottom navigation" width="185">
+  <img src="docs/07-phone-confirm-update.png" alt="Critical update open on a phone with the confirm button" width="185">
+  <img src="docs/08-phone-manager-home.png" alt="Manager home on a phone" width="185">
 </p>
 
 **On a desktop:** the manager's overview, and one announcement's response tracking.
