@@ -2,7 +2,7 @@
 
 **Retail Communication & Acknowledgment Platform**
 
-Summit Connect connects managers and associates through targeted announcements, read receipts, critical-update acknowledgments, response reports, and announcement-grounded AI assistance. It was built using Codex in VS Code for the MangoApps Associate Product Manager, AI Builder take-home assignment.
+Summit Connect connects managers and associates through targeted announcements, read receipts, critical-update acknowledgments, response reports, and announcement-grounded AI assistance. It was built using Claude Code for the MangoApps Associate Product Manager, AI Builder take-home assignment.
 
 [Live demo](https://summit-connect.sami-ahmady.workers.dev/) · [Portfolio](https://sami128.github.io/#summit-connect)
 
@@ -14,7 +14,7 @@ Summit Retail Group runs five stores across Washington with about 200 employees,
 
 ## Approach
 
-I treated this as a prioritization problem: show one complete loop working end to end. A manager sends a targeted update, the right associates see it on their phones, critical updates get confirmed, and the manager sees who is still pending. Only critical updates can ask for confirmation, which gives Rachel her proof without adding noise for Alex. I built a responsive web app with Next.js, React and TypeScript, using Codex as my AI coding partner, because it works on any phone with no install and runs locally with no setup. I ruled out a group chat (more noise), email or SMS blasts (no read tracking) and a native app (too slow for a first version). For Michael's "eventually" request, an AI assistant answers questions from the announcement's own text, and feedback to managers is left for later.
+I treated this as a prioritization problem: show one complete loop working end to end. A manager sends a targeted update, the right associates see it on their phones, critical updates get confirmed, and the manager sees who is still pending. Only critical updates can ask for confirmation, which gives Rachel her proof without adding noise for Alex. I built a responsive web app with Next.js, React and TypeScript, using Claude Code as my AI coding partner, because it works on any phone with no install and runs locally with no setup. I ruled out a group chat (more noise), email or SMS blasts (no read tracking) and a native app (too slow for a first version). For Michael's "eventually" request, an AI assistant answers questions from the announcement's own text, and feedback to managers is left for later.
 
 ## Architecture
 
