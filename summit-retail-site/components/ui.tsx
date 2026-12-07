@@ -26,7 +26,7 @@ export function Avatar({ name, small = false }: { name: string; small?: boolean 
   return <span className={'avatar avatar-' + hue + (small ? ' avatar-small' : '')}>{initials(name)}</span>;
 }
 export function LinkedText({ text }: { text: string }) {
-  return <>{text.split(/(https?:\/\/[^\s<>]+)/g).map((part, index) => /^https?:\/\//.test(part) ? <a key={index} className="underline underline-offset-4 break-words text-[#087f69] dark:text-[#74cfaa]" href={part.replace(/[.,;)]$/, '')} target="_blank" rel="noreferrer">{part}</a> : <span key={index}>{part}</span>)}</>;
+  return <>{text.split(/(https?:\/\/[^\s<>]+)/g).map((part, index) => /^https?:\/\//.test(part) ? <a key={index} className="underline underline-offset-4 break-words text-[#575cce] dark:text-[#a8b3ff]" href={part.replace(/[.,;)]$/, '')} target="_blank" rel="noreferrer">{part}</a> : <span key={index}>{part}</span>)}</>;
 }
 export function PolicySourceNote({ body }: { body: string }) {
   if (!/overtime|wages?|pay/i.test(body) || !/washington|L&I|state law|state-law|RCW/i.test(body)) return null;

@@ -4,7 +4,7 @@
 
 Summit Connect connects managers and associates through targeted announcements, read receipts, critical-update acknowledgments, response reports, and announcement-grounded AI assistance. It was built using Codex in VS Code for the MangoApps Associate Product Manager, AI Builder take-home assignment.
 
-[Live demo](https://summit-retail-connect.sami-ahmady-4595.chatgpt.site/) · [Portfolio](https://sami128.github.io/#summit-connect)
+[Live demo](https://summit-connect.sami-ahmady.workers.dev/) · [Portfolio](https://sami128.github.io/#summit-connect)
 
 The demo represents a fictional retail organization with five stores and 200 synthetic manager and associate profiles. Role/name selection is a demonstration convenience, not verification of a real employee's identity.
 

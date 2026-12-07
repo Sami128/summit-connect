@@ -120,18 +120,18 @@ function EmployeeDirectory({ data, employees, globalSearch, selected, setSelecte
         <button className="btn btn-primary btn-small" onClick={onCompose} disabled={!!openingId}><Send size={14} /> Message selected</button>
       </div>
     </div>}
-    {navigationError && <p className="directory-portal-error mx-5 mb-4 rounded-lg border border-[#efd7c9] bg-[#fff5ee] p-3 text-xs text-[#ab5c41] dark:border-[#634332] dark:bg-[#3c2a23] dark:text-[#f1b9a0]" role="alert">{navigationError}</p>}
+    {navigationError && <p className="directory-portal-error mx-5 mb-4 rounded-lg border border-[#efd7c9] bg-[#fff5ee] p-3 text-xs text-[#ab5c41] dark:border-[#503121] dark:bg-[#271610] dark:text-[#f1b9a0]" role="alert">{navigationError}</p>}
     <div className="table-scroll"><table className="employee-table">
       <thead><tr><th><input type="checkbox" aria-label="Select all filtered employees" checked={allChecked} onChange={() => setSelected(allChecked ? selected.filter(id => !filtered.some(e => e.id === id)) : addToSelection(selected, filtered, data.employees))} /></th><th>Employee</th><th>Role & department</th><th>Store</th><th>Manager</th>{data.session.role === 'manager' && <th>Employee portal</th>}</tr></thead>
       <tbody>{displayed.map(e => {
         const canView = data.session.role === 'manager' && e.accessRole === 'employee';
         return <tr key={e.id} className={selected.includes(e.id) ? 'selected-row' : ''}>
           <td><input type="checkbox" checked={selected.includes(e.id)} onChange={() => toggle(e.id)} aria-label={'Select ' + e.name} /></td>
-          <td><div className="employee-name"><Avatar name={e.name} /><div>{canView ? <button className="employee-portal-name rounded text-left underline decoration-[#a8c7b2] underline-offset-4 hover:decoration-[#087f69] dark:decoration-[#527a66] dark:hover:decoration-[#74cfaa]" onClick={() => void openEmployee(e)} disabled={!!openingId} title={'View ' + e.name + ' updates'}><strong>{e.name}</strong></button> : <strong>{e.name}</strong>}<span>{e.id}</span></div></div></td>
+          <td><div className="employee-name"><Avatar name={e.name} /><div>{canView ? <button className="employee-portal-name rounded text-left underline decoration-[#b1baf0] underline-offset-4 hover:decoration-[#575cce] dark:decoration-[#6169a6] dark:hover:decoration-[#a8b3ff]" onClick={() => void openEmployee(e)} disabled={!!openingId} title={'View ' + e.name + ' updates'}><strong>{e.name}</strong></button> : <strong>{e.name}</strong>}<span>{e.id}</span></div></div></td>
           <td><strong className="table-role">{e.role}</strong><span className="table-subtext">{e.department}</span></td>
           <td><span className="table-store"><StoreIcon size={13} />{data.stores.find(s => s.id === e.storeId)?.name}</span></td>
           <td className="manager-name">{data.employees.find(m => m.id === e.managerId)?.name || '—'}</td>
-          {data.session.role === 'manager' && <td>{canView ? <button className="employee-portal-action btn btn-secondary btn-small" aria-label={'View ' + e.name + ' updates'} aria-busy={openingId === e.id} onClick={() => void openEmployee(e)} disabled={!!openingId}>{openingId === e.id ? <LoaderCircle size={13} className="animate-spin" /> : <ArrowUpRight size={13} />}<span>{openingId === e.id ? 'Opening…' : 'View updates'}</span></button> : <span className="text-[#9aa99c] dark:text-[#8da699]">—</span>}</td>}
+          {data.session.role === 'manager' && <td>{canView ? <button className="employee-portal-action btn btn-secondary btn-small" aria-label={'View ' + e.name + ' updates'} aria-busy={openingId === e.id} onClick={() => void openEmployee(e)} disabled={!!openingId}>{openingId === e.id ? <LoaderCircle size={13} className="animate-spin" /> : <ArrowUpRight size={13} />}<span>{openingId === e.id ? 'Opening…' : 'View updates'}</span></button> : <span className="text-[#a3a4a8] dark:text-[#9e9fa2]">—</span>}</td>}
         </tr>;
       })}</tbody>
     </table></div>

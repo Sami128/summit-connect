@@ -144,7 +144,7 @@ For an existing database, reapply the updated schema before deploying this relea
 
 ### Hosted Sites edition
 
-**Published on October 31, 2026:** [Open Summit Connect](https://summit-retail-connect.sami-ahmady-4595.chatgpt.site).
+**Live demo:** [Open Summit Connect](https://summit-connect.sami-ahmady.workers.dev). It was first published through Sites on October 31, 2026 and now runs on Cloudflare Workers.
 
 The hosted edition lives in the sibling directory `../summit-retail-site` and adapts the application for Sites/Cloudflare Workers with shared D1 storage. The original Next.js application in this directory retains the local and Supabase/Vercel paths above. The D1 edition initializes an empty database with the current 200-person roster and eight-announcement snapshot; existing hosted records are retained on later deployments.
 

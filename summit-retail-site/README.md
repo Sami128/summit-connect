@@ -2,7 +2,7 @@
 
 The Summit Retail Group manager and associate application, adapted for Sites on Cloudflare Workers with Vinext, React, TypeScript, Tailwind CSS, and shared D1 storage. The original Next.js application remains in `../summit-retail`, including its local-disk and Supabase/Vercel deployment paths. This hosted edition preserves the same role/name entry, topics, employee targeting, announcements, read receipts, confirmations, light/dark themes, and conversation-aware assistance.
 
-**Site address:** [Summit Connect](https://summit-retail-connect.sami-ahmady-4595.chatgpt.site).
+**Live demo:** [Summit Connect](https://summit-connect.sami-ahmady.workers.dev), deployed to Cloudflare Workers with D1. It was first published through Sites on October 31, 2026.
 
 ## Access and shared data
 

@@ -9,7 +9,7 @@ const CHANGE_EVENT = 'summit-theme-change';
 function applyTheme(dark: boolean) {
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#101a17' : '#087f69');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#17171a' : '#575cce');
 }
 
 function subscribe(onChange: () => void) {

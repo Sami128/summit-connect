@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { ArrowLeft, ArrowRight, Bell, BookOpen, ChartNoAxesCombined, Check, ChevronDown, CircleHelp, Eye, Inbox, LayoutDashboard, LoaderCircle, LogOut, Megaphone, Menu, Search, ShieldCheck, Store, Users, WifiOff, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Bell, BookOpen, ChartNoAxesCombined, Check, ChevronDown, CircleHelp, CircleUserRound, Ellipsis, Eye, House, Inbox, LayoutDashboard, LoaderCircle, LogOut, Megaphone, Search, ShieldCheck, Store, Users, WifiOff, X } from 'lucide-react';
 import type { Bootstrap } from '@/lib/types';
 import ManagerPortal from './manager-portal';
 import EmployeePortal from './employee-portal';
@@ -32,7 +32,7 @@ export default function SummitApp() {
   const [storeFilter, setStoreFilter] = useState('all');
   const [search, setSearch] = useState('');
   const [notice, setNotice] = useState('');
-  const [mobileMenu, setMobileMenu] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
@@ -104,8 +104,15 @@ export default function SummitApp() {
     return () => window.removeEventListener('keydown', shortcut);
   }, []);
 
+  useEffect(() => {
+    if (!moreOpen) return;
+    const close = (event: KeyboardEvent) => { if (event.key === 'Escape') setMoreOpen(false); };
+    window.addEventListener('keydown', close);
+    return () => window.removeEventListener('keydown', close);
+  }, [moreOpen]);
+
   function closePreview() { previewId.current = null; setPreview(null); setPreviewError(''); }
-  function navigate(next: string) { closePreview(); setView(next); setMobileMenu(false); setSearch(''); }
+  function navigate(next: string) { closePreview(); setView(next); setMoreOpen(false); setSearch(''); window.scrollTo({ top: 0, behavior: 'instant' }); }
   function notify(message: string) { setNotice(message); }
 
   async function chooseRole(role: 'manager' | 'employee'): Promise<SignInDirectory> {
@@ -138,7 +145,7 @@ export default function SummitApp() {
       if (!response.ok) throw new Error('Could not sign out. Please try again.');
       ++requestSequence.current;
       signedIn.current = false;
-      closePreview(); setAccountOpen(false); setMobileMenu(false); setHelpOpen(false);
+      closePreview(); setAccountOpen(false); setMoreOpen(false); setHelpOpen(false);
       setData(null); setUnauthorized(false); setView('overview'); setSearch(''); setNotice('');
       if (pathname === '/') await refresh();
       else router.replace('/');
@@ -149,7 +156,7 @@ export default function SummitApp() {
   async function openEmployee(employeeId: string) {
     const result = await sendJSON<PreviewResponse>('/api/employee-preview', { employeeId });
     previewId.current = employeeId;
-    setPreview(result.data); setPreviewError(''); setView('employees'); setMobileMenu(false);
+    setPreview(result.data); setPreviewError(''); setView('employees'); setMoreOpen(false);
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
@@ -168,16 +175,21 @@ export default function SummitApp() {
   const ownPending = data.announcements.filter(a => confirmationRequired(a, user, data.employees) && !data.receipts.find(r => r.announcementId === a.id && r.employeeId === data.session.employeeId)?.acknowledgedAt).length;
   const ownUnread = data.announcements.filter(a => (manager || a.recipientIds.includes(data.session.employeeId)) && !data.receipts.find(r => r.announcementId === a.id && r.employeeId === data.session.employeeId)?.readAt).length;
   const updateSummary = [ownUnread ? ownUnread + ' unread update' + (ownUnread === 1 ? '' : 's') : '', ownPending ? ownPending + ' awaiting confirmation' : ''].filter(Boolean).join(' · ') || 'You’re up to date.';
-  const viewedEmployee = preview?.employees.find(employee => employee.id === preview.session.employeeId);
   const pendingCount = data.announcements.filter(announcement => manager
     ? statsFor(announcement, data).pending > 0
     : confirmationRequired(announcement, user, data.employees) && !data.receipts.find(receipt => receipt.announcementId === announcement.id && receipt.employeeId === data.session.employeeId)?.acknowledgedAt).length;
+  const viewTitle = preview ? 'Employee view' : manager ? navigation.find(item => item.id === view)?.label : view === 'topics' ? 'Topics' : 'My updates';
+  const ownCount = ownUnread || ownPending;
+  // Phones get an app-style tab bar; the desktop sidebar keeps the full list.
+  const tabs = manager
+    ? [{ id: 'overview', label: 'Home', icon: House, count: 0 }, { id: 'announcements', label: 'Updates', icon: Megaphone, count: pendingCount }, { id: 'my-updates', label: 'Inbox', icon: Inbox, count: ownCount }, { id: 'employees', label: 'People', icon: Users, count: 0 }]
+    : [{ id: 'overview', label: 'Updates', icon: Megaphone, count: ownCount }, { id: 'topics', label: 'Topics', icon: BookOpen, count: 0 }];
+  const viewedEmployee = preview?.employees.find(employee => employee.id === preview.session.employeeId);
 
   return <div className={'app-shell ' + (!manager ? 'employee-shell' : '')}>
     <a className="skip-link" href="#main-content">Skip to content</a>
-    {mobileMenu && <div className="sidebar-overlay" onClick={() => setMobileMenu(false)} />}
-    <aside className={'sidebar ' + (mobileMenu ? 'sidebar-open' : '')} aria-label="Main navigation">
-      <div className="brand-row"><Brand /><button className="icon-btn mobile-close" aria-label="Close navigation" onClick={() => setMobileMenu(false)}><X size={20} /></button></div>
+    <aside className="sidebar" aria-label="Main navigation">
+      <div className="brand-row"><Brand /></div>
       <div className="workspace-switch"><span className="workspace-icon"><Store size={18} /></span><span><strong>Summit Retail Group</strong><small>{manager ? 'Manager workspace' : 'Associate workspace'}</small></span></div>
       <div className="nav-section-label">WORKSPACE</div>
       <nav>{manager ? navigation.map(({ id, label, icon: Icon }) => <button key={id} className={'nav-item ' + (view === id ? 'active' : '')} onClick={() => navigate(id)} aria-current={view === id ? 'page' : undefined}>
@@ -193,8 +205,8 @@ export default function SummitApp() {
     </aside>
     <div className="main-shell">
       <header className="topbar">
-        <button className="icon-btn mobile-toggle" aria-label="Open navigation" onClick={() => setMobileMenu(true)}><Menu size={21} /></button>
-        <div className="breadcrumb"><span>Workspace</span><ChevronDown className="breadcrumb-chevron" size={12} /><strong>{preview ? 'Employee view' : manager ? navigation.find(item => item.id === view)?.label : view === 'topics' ? 'Topics' : 'My updates'}</strong></div>
+        <div className="mobile-title"><span className="brand-symbol"><BrandMark /></span><strong>{viewTitle}</strong></div>
+        <div className="breadcrumb"><span>Workspace</span><ChevronDown className="breadcrumb-chevron" size={12} /><strong>{viewTitle}</strong></div>
         <div className="topbar-actions"><ThemeToggle />{manager && !preview && view !== 'my-updates' && <label className="top-search"><Search size={16} /><input aria-label="Search workspace" placeholder="Search workspace…" value={search} onChange={event => setSearch(event.target.value)} /><kbd>⌘ K</kbd></label>}
           <button className={'notification-button ' + (ownUnread ? 'has-unread' : '')} aria-label={'View your updates. ' + updateSummary} title={updateSummary} onClick={() => { navigate(manager ? 'my-updates' : 'overview'); notify(updateSummary); }}><Bell size={20} strokeWidth={1.7} />{(ownUnread > 0 || ownPending > 0) && <i aria-hidden="true" />}</button>
           <span className="topbar-divider" /><button className="avatar-button" aria-label="Your account" title={user?.name} onClick={() => setAccountOpen(true)}><Avatar name={user?.name || 'Summit Team'} small /></button>
@@ -210,6 +222,25 @@ export default function SummitApp() {
           : ((!manager && view !== 'topics') || (manager && view === 'my-updates')) && <EmployeePortal key={data.session.employeeId + '-associate'} data={data} onRefresh={refresh} onNotify={notify} />}
       </main>
     </div>
+    <nav className="bottom-nav" aria-label="Main navigation">
+      {tabs.map(({ id, label, icon: Icon, count }) => <button key={id} className={view === id && !moreOpen ? 'active' : ''} onClick={() => navigate(id)} aria-current={view === id ? 'page' : undefined}>
+        <span className="bottom-nav-icon"><Icon size={22} strokeWidth={1.8} />{count > 0 && <i aria-hidden="true">{count}</i>}</span><span>{label}</span>
+      </button>)}
+      {manager
+        ? <button className={moreOpen || view === 'analytics' || view === 'topics' ? 'active' : ''} aria-haspopup="dialog" aria-expanded={moreOpen} onClick={() => setMoreOpen(open => !open)}><span className="bottom-nav-icon"><Ellipsis size={22} strokeWidth={1.8} /></span><span>More</span></button>
+        : <>
+          <button onClick={() => setHelpOpen(true)}><span className="bottom-nav-icon"><CircleHelp size={22} strokeWidth={1.8} /></span><span>Help</span></button>
+          <button onClick={() => setAccountOpen(true)}><span className="bottom-nav-icon"><CircleUserRound size={22} strokeWidth={1.8} /></span><span>Me</span></button>
+        </>}
+    </nav>
+    {moreOpen && <div className="sheet-overlay" onClick={() => setMoreOpen(false)}><div className="sheet" role="dialog" aria-modal="true" aria-label="More" onClick={event => event.stopPropagation()}>
+      <span className="sheet-handle" aria-hidden="true" />
+      <button className={'sheet-item ' + (view === 'analytics' ? 'active' : '')} onClick={() => navigate('analytics')}><ChartNoAxesCombined size={20} strokeWidth={1.8} />Analytics</button>
+      <button className={'sheet-item ' + (view === 'topics' ? 'active' : '')} onClick={() => navigate('topics')}><BookOpen size={20} strokeWidth={1.8} />Topics</button>
+      <button className="sheet-item" onClick={() => { setMoreOpen(false); setHelpOpen(true); }}><CircleHelp size={20} strokeWidth={1.8} />Help</button>
+      <button className="sheet-item" onClick={() => { setMoreOpen(false); setAccountOpen(true); }}><CircleUserRound size={20} strokeWidth={1.8} />Your account</button>
+      <button className="sheet-item" disabled={signingOut} onClick={() => void signOut()}><LogOut size={20} strokeWidth={1.8} />{signingOut ? 'Signing out…' : 'Sign out'}</button>
+    </div></div>}
     {notice && <div className="toast" role="status"><span><Check size={16} /></span>{notice}<button aria-label="Dismiss notification" onClick={() => setNotice('')}><X size={15} /></button></div>}
     {accountOpen && <Modal title="Your account" onClose={() => setAccountOpen(false)}><div className="account-details"><Avatar name={user?.name || 'Summit Team'} /><h3>{user?.name}</h3><p>{user?.role}</p><span>{data.stores.find(store => store.id === user?.storeId)?.name}</span></div><div className="modal-footer"><button className="btn btn-secondary" onClick={() => setAccountOpen(false)}>Close</button><button className="btn btn-primary" disabled={signingOut} onClick={() => void signOut()}><LogOut size={16} />{signingOut ? 'Signing out…' : 'Sign out'}</button></div></Modal>}
     {helpOpen && <Modal title="Get started with Summit Connect" subtitle={manager ? 'Keep your team informed and follow up with confidence.' : 'Stay informed, ask questions, and confirm important updates.'} onClose={() => setHelpOpen(false)}><div className="help-body">
@@ -220,7 +251,11 @@ export default function SummitApp() {
 }
 
 function Brand() {
-  return <div className="brand"><span className="brand-symbol"><svg width="27" height="25" viewBox="0 0 30 26" fill="none" aria-hidden="true"><path d="M3 21 13 4l10 17H3Z" stroke="currentColor" strokeWidth="2.3" strokeLinejoin="round" /><path d="m18 12 4-6 7 15h-6M9 11l4 3 3-3" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /></svg></span><span>summit<span className="brand-connect">connect</span></span></div>;
+  return <div className="brand"><span className="brand-symbol"><BrandMark /></span><span>summit<span className="brand-connect">connect</span></span></div>;
+}
+
+function BrandMark() {
+  return <svg width="27" height="25" viewBox="0 0 30 26" fill="none" aria-hidden="true"><path d="M3 21 13 4l10 17H3Z" stroke="currentColor" strokeWidth="2.3" strokeLinejoin="round" /><path d="m18 12 4-6 7 15h-6M9 11l4 3 3-3" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /></svg>;
 }
 
 function Login({ onSuccess, errorMessage }: { onSuccess: () => Promise<void>; errorMessage: string }) {
